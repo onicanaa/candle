@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Candle Leondra</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        :root {
+            --bg-color: #121212;        /* Background utama hitam */
+            --card-bg: #1e1e1e;          /* Background kartu */
+            --accent-gold: #c69c59;      /* Warna emas */
+            --text-light: #f5efe6;       /* Teks terang */
+            --text-muted: #a09a93;       /* Teks sekunder */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(198, 156, 89, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        /* Menu Hamburger untuk HP */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text-light);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Nav Menu Default (Mobile Drawer) */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            font-family: var(--font-sans);
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active-link {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO ABOUT --- */
+        .about-hero {
+            padding: 60px 5% 30px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(198, 156, 89, 0.05) 0%, rgba(18, 18, 18, 1) 100%);
+        }
+
+        .about-hero h1 {
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .about-hero p {
+            font-family: var(--font-sans);
+            color: var(--accent-gold);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- STORY SECTION --- */
+        .story-section {
+            padding: 40px 5% 60px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .story-image {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(198, 156, 89, 0.25);
+        }
+
+        .story-text {
+            width: 100%;
+        }
+
+        .story-text h2 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .story-text p {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* --- VALUES SECTION --- */
+        .values-section {
+            background-color: #161616;
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .values-section h2 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(198, 156, 89, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .value-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            font-family: var(--font-sans);
+            background-color: var(--accent-gold);
+            color: #121212;
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #d8aa65;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(198, 156, 89, 0.3);
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            padding: 50px 5% 25px 5%;
+            border-top: 1px solid rgba(198, 156, 89, 0.2);
+            font-family: var(--font-sans);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (min-width: 768px) {
+            header {
+                padding: 20px 8%;
+            }
+
+            .hamburger {
+                display: none;
+            }
+
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                flex-direction: row;
+                box-shadow: none;
+                gap: 30px;
+            }
+
+            nav a {
+                font-size: 0.95rem;
+            }
+
+            .about-hero h1 {
+                font-size: 3rem;
+            }
+
+            .story-section {
+                flex-direction: row;
+                padding: 60px 8%;
+                gap: 50px;
+            }
+
+            .story-image, .story-text {
+                width: 50%;
+            }
+
+            .story-text h2 {
+                font-size: 2.2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo">Candle <span>Leondra</span></a>
+        
+        <!-- Tombol Hamburger (Khusus Mobile) -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html#home">Home</a>
+            <a href="koleksi.html">Koleksi</a>
+            <a href="tentang.html" class="active-link">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO ABOUT -->
+    <section class="about-hero">
+        <p>Filosofi & Kisah Kami</p>
+        <h1>Tentang Candle Leondra</h1>
+    </section>
+
+    <!-- STORY SECTION -->
+    <section class="story-section">
+        <div class="story-image">
+            <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Seni Lilin Candle Leondra">
+        </div>
+        <div class="story-text">
+            <h2>Menciptakan Kehangatan dalam Setiap Detik Berharga Anda</h2>
+            <p>Candle Leondra berawal dari kecintaan kami akan ketenangan alam dan seni aromaterapi. Kami percaya bahwa sebuah lilin bukan sekadar penerang ruangan, melainkan sebuah karya yang mampu mengubah suasana hati, menghapus kepenatan, dan menghadirkan kedamaian di rumah Anda.</p>
+            <p>Setiap lilin dikerjakan secara buatan tangan (handcrafted) dengan ketelitian tinggi, memadukan bahan alami berkualitas premium dengan elemen estetika seperti kerang lautan alami dan kilauan glitter elegan.</p>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="values-section">
+        <h2>Komitmen Keunggulan Kami</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="value-icon"></span>
+                <h3>100% Natural Soy Wax</h3>
+                <p>Menggunakan lilin kedelai alami yang ramah lingkungan, bebas racun, dan menghasilkan pembakaran yang lebih bersih serta tahan lama.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon"></span>
+                <h3>Artisanal & Aesthetic</h3>
+                <p>Didesain unik dengan ornamen alam bernuansa estetis, menjadikan lilin kami hiasan yang mewah untuk mempercantik sudut ruangan Anda.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon"></span>
+                <h3>Premium Essential Oils</h3>
+                <p>Pilihan aroma lembut yang dirancang khusus untuk meredakan stres, merilekskan pikiran, dan meningkatkan kualitas istirahat Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <h2>Temukan Aroma Favorit Anda</h2>
+        <p>Bawa pulang kehangatan dan keindahan lilin aromaterapi koleksi Candle Leondra.</p>
+        <a href="koleksi.html" class="btn-gold">Jelajahi Koleksi</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Candle Leondra</h4>
+                <p>Menghadirkan lilin aromaterapi buatan tangan berkualitas tinggi untuk ketenangan dan kenyamanan suasana ruangan Anda.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="koleksi.html">Koleksi Lilin</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+
+              <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p>Instagram: @candle_leondra</p>
+                <p>WhatsApp:  +62 82145840095</p>
+                <p>Lokasi: Jl. Tunjung Sari, Denpasar Barat, Indonesia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Candle Leondra. All Rights Reserved. Crafted with Warmth.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleMenu() {
+            if (window.innerWidth < 768) {
+                const nav = document.getElementById('nav-menu');
+                nav.classList.toggle('active');
+            }
+        }
+    </script>
+</body>
+</html>

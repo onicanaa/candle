@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Candle Leondra</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        :root {
+            --bg-color: #121212;        /* Background utama hitam */
+            --card-bg: #1e1e1e;          /* Background kartu */
+            --accent-gold: #c69c59;      /* Warna emas */
+            --text-light: #f5efe6;       /* Teks terang */
+            --text-muted: #a09a93;       /* Teks sekunder */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(198, 156, 89, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        /* Menu Hamburger untuk HP */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text-light);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Nav Menu Default (Mobile Drawer) */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            font-family: var(--font-sans);
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active-link {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO CONTACT --- */
+        .contact-hero {
+            padding: 50px 5% 20px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(198, 156, 89, 0.05) 0%, rgba(18, 18, 18, 1) 100%);
+        }
+
+        .contact-hero h1 {
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .contact-hero p {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- MAIN CONTACT SECTION --- */
+        .contact-section {
+            padding: 40px 5% 60px 5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        /* Info Kontak */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(198, 156, 89, 0.2);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .info-details h3 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .info-details p, 
+        .info-details a {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-details a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Form Pesan */
+        .contact-form-container {
+            background-color: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-form-container h2 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #121212;
+            border: 1px solid rgba(198, 156, 89, 0.3);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--accent-gold);
+            color: #121212;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #d8aa65;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(198, 156, 89, 0.3);
+        }
+
+        /* --- MAP SECTION --- */
+        .map-section {
+            padding: 0 5% 60px 5%;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(198, 156, 89, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            padding: 50px 5% 25px 5%;
+            border-top: 1px solid rgba(198, 156, 89, 0.2);
+            font-family: var(--font-sans);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (min-width: 768px) {
+            header {
+                padding: 20px 8%;
+            }
+
+            .hamburger {
+                display: none;
+            }
+
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                flex-direction: row;
+                box-shadow: none;
+                gap: 30px;
+            }
+
+            nav a {
+                font-size: 0.95rem;
+            }
+
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr 1.2fr;
+                padding: 50px 8% 60px 8%;
+            }
+
+            .map-section {
+                padding: 0 8% 60px 8%;
+            }
+
+            .map-container {
+                height: 380px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo">Candle <span>Leondra</span></a>
+        
+        <!-- Tombol Hamburger (Khusus Mobile) -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html#home">Home</a>
+            <a href="koleksi.html">Koleksi</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="kontak.html" class="active-link">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO CONTACT -->
+    <section class="contact-hero">
+        <h1>Hubungi Kami</h1>
+        <p>Punya pertanyaan, kritik, saran, atau ingin memesan khusus (custom order)? Kami siap melayani Anda dengan sepenuh hati.</p>
+    </section>
+
+    <!-- MAIN CONTACT SECTION -->
+    <section class="contact-section">
+        
+        <!-- Informasi Kontak Cepat -->
+        <div class="contact-info">
+            <div class="info-card">
+                <span class="info-icon"></span>
+                <div class="info-details">
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a></p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon"></span>
+                <div class="info-details">
+                    <h3>Instagram</h3>
+                    <p><a href="https://www.instagram.com/candleleondra" target="_blank">@candleleondra</a></p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon"></span>
+                <div class="info-details">
+                    <h3>Lokasi</h3>
+                    <p>PERUMAHAN PESONA TUNJUNGSARI GRAHA ADI BLOK E11, Denpasar Barat, Indonesia</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon"></span>
+                <div class="info-details">
+                    <h3>Jam Operasional</h3>
+                    <p>Senin - Sabtu: 09.00 - 18.00 WIB</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulir Kontak -->
+        <div class="contact-form-container">
+            <h2>Kirim Pesan</h2>
+            <form onsubmit="sendToWhatsapp(event)">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomor-hp">Nomor HP</label>
+                    <input type="text" id="nomor-hp" placeholder="Masukkan nomor HP Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subjek / Topik</label>
+                    <input type="text" id="subject" placeholder="Contoh: Pemesanan Custom / Pertanyaan Produk">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Pesan Anda</label>
+                    <textarea id="message" rows="5" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Pesan via WhatsApp &rarr;</button>
+            </form>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Candle Leondra</h4>
+                <p>Menghadirkan lilin aromaterapi buatan tangan berkualitas tinggi untuk ketenangan dan kenyamanan suasana ruangan Anda.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="koleksi.html">Koleksi Lilin</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+               <p>Instagram: @candle_leondra</p>
+                <p>WhatsApp:  +62 82145840095</p>
+                <p>Lokasi: Jl. Tunjung Sari, Denpasar Barat, Indonesia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Candle Leondra. All Rights Reserved. Crafted with Warmth.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleMenu() {
+            if (window.innerWidth < 768) {
+                const nav = document.getElementById('nav-menu');
+                nav.classList.toggle('active');
+            }
+        }
+
+        // Fungsi mengarahkan form langsung ke WhatsApp
+        function sendToWhatsapp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            const phoneNumber = "6281234567890"; // Ganti dengan nomor WhatsApp Anda
+            
+            const text = `Halo Candle Leondra,%0A%0ASaya ingin mengirim pesan:%0A- *Nama:* ${name}%0A- *Kontak:* ${email}%0A- *Subjek:* ${subject}%0A- *Pesan:* ${message}`;
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>

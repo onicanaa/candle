@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Leondra</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        :root {
+            --bg-color: #121212;        /* Background utama hitam */
+            --card-bg: #1e1e1e;        /* Background kartu */
+            --accent-gold: #c69c59;    /* Warna emas */
+            --text-light: #f5efe6;     /* Teks terang */
+            --text-muted: #a09a93;     /* Teks sekunder */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(198, 156, 89, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text-light);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            font-family: var(--font-sans);
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 5%;
+            min-height: calc(100vh - 60px);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .hero-text {
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .hero-text p {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0 auto 25px auto;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-sans);
+            padding: 12px 28px;
+            background-color: var(--accent-gold);
+            color: #121212;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #e5b874;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(198, 156, 89, 0.2);
+        }
+
+        /* --- PRODUCTS SECTION --- */
+        .products {
+            padding: 60px 5%;
+            text-align: center;
+            background-color: #161616;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .product-card .price {
+            font-family: var(--font-sans);
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- KONTROL JUMLAH PEMBELIAN --- */
+        .purchase-control {
+            margin-bottom: 15px;
+            background-color: #121212;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(198, 156, 89, 0.2);
+        }
+
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .qty-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--accent-gold);
+            color: #121212;
+        }
+
+        .qty-display {
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .total-display {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: right;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 6px;
+        }
+
+        .total-display span {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-small {
+            display: block;
+            text-align: center;
+            font-family: var(--font-sans);
+            padding: 10px 18px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background-color: var(--accent-gold);
+            color: #121212;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            padding: 50px 5% 25px 5%;
+            border-top: 1px solid rgba(198, 156, 89, 0.2);
+            font-family: var(--font-sans);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* MEDIA QUERIES */
+        @media (min-width: 768px) {
+            header { padding: 20px 8%; }
+            .logo { font-size: 1.8rem; }
+            .hamburger { display: none; }
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                flex-direction: row;
+                box-shadow: none;
+                gap: 30px;
+            }
+            nav a { font-size: 0.95rem; }
+            .hero {
+                flex-direction: row;
+                text-align: left;
+                padding: 80px 8%;
+                gap: 50px;
+            }
+            .hero-text h1 { font-size: 3rem; }
+            .hero-text p { margin-left: 0; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-container { grid-template-columns: repeat(2, 1fr); }
+            .btn-small { display: inline-block; width: 100%; }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-text h1 { font-size: 3.5rem; }
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-container { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .more-collection-container {
+            margin-top: 45px;
+            text-align: center;
+        }
+
+        .btn-more {
+            display: inline-block;
+            font-family: var(--font-sans);
+            background-color: #c69c59;
+            color: #121212;
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-more:hover {
+            background-color: #d8aa65;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(198, 156, 89, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">Candle <span>Leondra</span></div>
+        
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="#home" onclick="toggleMenu()">Home</a>
+            <a href="koleksi.html" onclick="toggleMenu()">Koleksi</a>
+            <a href="tentang.html" onclick="toggleMenu()">Tentang</a>
+            <a href="kontak.html" onclick="toggleMenu()">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Kehangatan & Ketenangan Dalam Setiap Nyala</h1>
+            <p>Dibuat dari 100% natural soy wax dan minyak esensial pilihan. Hadirkan nuansa hangat nan mewah ala Leondra ke dalam ruangan Anda.</p>
+            <a href="#koleksi" class="btn">Jelajahi Koleksi</a>
+        </div>
+        <div class="hero-image">
+            <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Candle Leondra Scented Candle">
+        </div>
+    </section>
+
+   <!-- PRODUCTS SECTION -->
+    <section class="products" id="koleksi">
+        <h2 class="section-title">Koleksi Spesial Leondra</h2>
+        <p class="section-subtitle">Aroma elegan yang dirancang untuk meredakan stres dan mempercantik ruangan</p>
+        
+        <div class="product-grid">
+            <!-- Produk 1 -->
+            <div class="product-card" data-price="149000">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Sparkling Blue">
+                <h3>Sparkling Blue</h3>
+                <div class="price">Rp 149.000</div>
+                
+                <!-- Kontrol Jumlah Beli (Jumlah + Total) -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 149.000</span></div>
+                </div>
+
+                <a href="#" class="btn-small">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card" data-price="139000">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Sparkling Blue">
+                <h3>Sparkling Blue</h3>
+                <div class="price">Rp 139.000</div>
+                
+                <!-- Kontrol Jumlah Beli (Jumlah + Total) -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 139.000</span></div>
+                </div>
+
+                <a href="#" class="btn-small">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card" data-price="149000">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Sparkling Blue">
+                <h3>Sparkling Blue</h3>
+                <div class="price">Rp 149.000</div>
+                
+                <!-- Kontrol Jumlah Beli (Jumlah + Total) -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 149.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Sandalwood%20Luxury" class="btn-small">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- TOMBOL KOLEKSI LAINNYA -->
+        <div class="more-collection-container">
+            <a href="koleksi.html" class="btn-more">Koleksi Lainnya &rarr;</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-col" id="tentang">
+                <h4>Candle Leondra</h4>
+                <p>Menghadirkan lilin aromaterapi buatan tangan berkualitas tinggi untuk ketenangan dan kenyamanan suasana ruangan Anda.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#koleksi">Koleksi Lilin</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+
+             <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p>Instagram: @candle_leondra</p>
+                <p>WhatsApp: +62 82145840095</p>
+                <p>Lokasi: Jl. Tunjung Sari, Denpasar Barat, Indonesia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Candle Leondra. All Rights Reserved. Crafted with Warmth.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleMenu() {
+            if (window.innerWidth < 768) {
+                const nav = document.getElementById('nav-menu');
+                nav.classList.toggle('active');
+            }
+        }
+
+        // Fungsi Tambah / Kurang Jumlah & Hitung Otomatis
+        function updateQty(btn, change) {
+            const card = btn.closest('.product-card');
+            const qtyVal = card.querySelector('.qty-val');
+            const totalVal = card.querySelector('.total-val');
+            const price = parseInt(card.getAttribute('data-price'));
+
+            let currentQty = parseInt(qtyVal.textContent);
+            currentQty += change;
+
+            // Batas minimal 1 pcs
+            if (currentQty < 1) {
+                currentQty = 1;
+            }
+
+            // Update Teks Jumlah
+            qtyVal.textContent = currentQty;
+
+            // Hitung dan Format Total ke Rupiah
+            const total = price * currentQty;
+            totalVal.textContent = "Rp " + total.toLocaleString('id-ID');
+        }
+    </script>
+</body>
+</html>

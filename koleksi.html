@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Lengkap - Candle Leondra</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        :root {
+            --bg-color: #121212;        /* Background utama hitam */
+            --card-bg: #1e1e1e;          /* Background kartu */
+            --accent-gold: #c69c59;      /* Warna emas */
+            --text-light: #f5efe6;       /* Teks terang */
+            --text-muted: #a09a93;       /* Teks sekunder */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(198, 156, 89, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        /* Menu Hamburger untuk HP */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text-light);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Nav Menu Default (Mobile Drawer) */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            font-family: var(--font-sans);
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- HEADER KOLEKSI --- */
+        .collection-header {
+            padding: 50px 5% 20px 5%;
+            text-align: center;
+        }
+
+        .collection-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .collection-header p {
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- FILTER KATEGORI --- */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 25px 5%;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--font-sans);
+            background-color: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--accent-gold);
+            color: #121212;
+        }
+
+        /* --- CATALOG SECTION --- */
+        .catalog {
+            padding: 20px 5% 60px 5%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .product-card .tag {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .product-card p {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .product-card .price {
+            font-family: var(--font-sans);
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- KONTROL JUMLAH PEMBELIAN --- */
+        .purchase-control {
+            margin-bottom: 15px;
+            background-color: #121212;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(198, 156, 89, 0.2);
+        }
+
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .qty-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--accent-gold);
+            color: #121212;
+        }
+
+        .qty-display {
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .total-display {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: right;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 6px;
+        }
+
+        .total-display span {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-small {
+            display: block;
+            text-align: center;
+            font-family: var(--font-sans);
+            padding: 10px 18px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background-color: var(--accent-gold);
+            color: #121212;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            padding: 50px 5% 25px 5%;
+            border-top: 1px solid rgba(198, 156, 89, 0.2);
+            font-family: var(--font-sans);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (min-width: 768px) {
+            header {
+                padding: 20px 8%;
+            }
+
+            .hamburger {
+                display: none;
+            }
+
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                flex-direction: row;
+                box-shadow: none;
+                gap: 30px;
+            }
+
+            nav a {
+                font-size: 0.95rem;
+            }
+
+            .collection-header h1 {
+                font-size: 3rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo">Candle <span>Leondra</span></a>
+        
+        <!-- Tombol Hamburger (Khusus Mobile) -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#koleksi">Koleksi</a>
+            <a href="index.html#tentang">Tentang</a>
+            <a href="index.html#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HEADER KOLEKSI -->
+    <section class="collection-header">
+        <h1>Katalog Koleksi Lengkap</h1>
+        <p>Jelajahi seluruh varian lilin aromaterapi buatan tangan kami dengan pilihan aroma yang menyegarkan, menenangkan, dan elegan.</p>
+    </section>
+
+    <!-- FILTER KATEGORI -->
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterCategory('all', event)">Semua</button>
+        <button class="filter-btn" onclick="filterCategory('ocean', event)">Ocean Series</button>
+        <button class="filter-btn" onclick="filterCategory('classic', event)">Classic Series</button>
+        <button class="filter-btn" onclick="filterCategory('relax', event)">Relaxation</button>
+    </div>
+
+    <!-- CATALOG SECTION -->
+    <section class="catalog">
+        <div class="product-grid">
+            
+            <!-- Produk 1 -->
+            <div class="product-card" data-category="ocean" data-price="149000" data-name="Sparkling Blue Ocean">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Sparkling Blue Ocean">
+                <span class="tag">Ocean Series</span>
+                <h3>Sparkling Blue Ocean</h3>
+                <div class="price">Rp 149.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 149.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Sparkling%20Blue%20Ocean" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card" data-category="ocean" data-price="139000" data-name="Deep Sea Breeze">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Deep Sea Breeze">
+                <span class="tag">Ocean Series</span>
+                <h3>Deep Sea Breeze</h3>
+                <div class="price">Rp 139.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 139.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Deep%20Sea%20Breeze" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card" data-category="classic" data-price="129000" data-name="Golden Vanilla">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Golden Vanilla">
+                <span class="tag">Classic Series</span>
+                <h3>Golden Vanilla</h3>
+                <div class="price">Rp 129.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 129.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Golden%20Vanilla" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="product-card" data-category="relax" data-price="135000" data-name="Lavender Calm">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Lavender Calm">
+                <span class="tag">Relaxation</span>
+                <h3>Lavender Calm</h3>
+                <div class="price">Rp 135.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 135.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Lavender%20Calm" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 5 -->
+            <div class="product-card" data-category="classic" data-price="159000" data-name="Sandalwood Luxury">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Sandalwood Luxury">
+                <span class="tag">Classic Series</span>
+                <h3>Sandalwood Luxury</h3>
+                <div class="price">Rp 159.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 159.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Sandalwood%20Luxury" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+            <!-- Produk 6 -->
+            <div class="product-card" data-category="relax" data-price="139000" data-name="Jasmine Night">
+                <img src="WhatsApp Image 2026-07-31 at 09.52.14.jpeg" alt="Jasmine Night">
+                <span class="tag">Relaxation</span>
+                <h3>Jasmine Night</h3>
+                <div class="price">Rp 139.000</div>
+
+                <!-- Kontrol Jumlah Beli -->
+                <div class="purchase-control">
+                    <div class="quantity-wrapper">
+                        <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <span class="qty-display">Jumlah: <strong class="qty-val">1</strong></span>
+                        <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <div class="total-display">Total: <span class="total-val">Rp 139.000</span></div>
+                </div>
+
+                <a href="https://wa.me/6282145840095?text=Halo%20Candle%20Leondra,%20saya%20ingin%20membeli%201%20pcs%20Jasmine%20Night" class="btn-small btn-buy">Beli Sekarang</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-col" id="tentang">
+                <h4>Candle Leondra</h4>
+                <p>Menghadirkan lilin aromaterapi buatan tangan berkualitas tinggi untuk ketenangan dan kenyamanan suasana ruangan Anda.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#koleksi">Koleksi Lilin</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                    <li><a href="index.html#kontak">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p>Instagram: @candle_leondra</p>
+                <p>WhatsApp: +62 82145840095</p>
+                <p>Lokasi: Jl. Tunjung Sari, Denpasar Barat, Indonesia</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Candle Leondra. All Rights Reserved. Crafted with Warmth.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleMenu() {
+            if (window.innerWidth < 768) {
+                const nav = document.getElementById('nav-menu');
+                nav.classList.toggle('active');
+            }
+        }
+
+        function filterCategory(category, event) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Fungsi Update Jumlah Beli & Link WhatsApp
+        function updateQty(btn, change) {
+            const card = btn.closest('.product-card');
+            const qtyVal = card.querySelector('.qty-val');
+            const totalVal = card.querySelector('.total-val');
+            const buyBtn = card.querySelector('.btn-buy');
+            
+            const price = parseInt(card.getAttribute('data-price'));
+            const productName = card.getAttribute('data-name');
+            const waNumber = "6282145840095";
+
+            let currentQty = parseInt(qtyVal.textContent);
+            currentQty += change;
+
+            if (currentQty < 1) {
+                currentQty = 1;
+            }
+
+            // Update Teks Kuantitas
+            qtyVal.textContent = currentQty;
+
+            // Hitung Total
+            const total = price * currentQty;
+            totalVal.textContent = "Rp " + total.toLocaleString('id-ID');
+
+            // Update Link WhatsApp agar otomatis menyertakan jumlah item yang dipesan
+            const textMsg = encodeURIComponent(`Halo Candle Leondra, saya ingin membeli ${currentQty} pcs ${productName} (Total: Rp ${total.toLocaleString('id-ID')})`);
+            buyBtn.setAttribute('href', `https://wa.me/${waNumber}?text=${textMsg}`);
+        }
+    </script>
+</body>
+</html>
